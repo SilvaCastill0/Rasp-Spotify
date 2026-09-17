@@ -8,7 +8,12 @@
 
   scroll-snap-type: x mandatory;
 
-  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+
+}
+
+.pages::-webkit-scrollbar {
+  display: none;
 }
 
 .page {
@@ -67,4 +72,14 @@ span-track{
 span-artist{
   font-size: 1.3em;
   color: white;
+}
+
+.player-controls button {
+    width: 100px;
+    height: 100px;
+}
+
+.player-controls .play-pause {
+    width: 90px;
+    height: 90px;
 }

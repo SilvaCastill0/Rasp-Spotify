@@ -65,7 +65,7 @@ def seek(ms):
 		"soloist",
 		"ctl",
 		"seek",
-		ms
+		str(ms)
 	])
 
 def now_playing():
@@ -79,7 +79,7 @@ def now_playing():
 	 )
 	data = json.loads(result.stdout)
 
-	artist = data["item"]["decorations"]["creators"][0]["entity"]["decorations"]["identity"]["name"]
+	artist = data["item"]["decorations"].get("creators", [{}])[0].get("entity", {}).get("decorations", {}).get("identity", {}).get("name", "")
 	state = data["status"]
 	track = data["item"]["decorations"]["identity"]["name"]
 	album = data["item"]["decorations"]["parent"]["entity"]["decorations"]["identity"]["name"]

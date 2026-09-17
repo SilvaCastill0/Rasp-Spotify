@@ -1,4 +1,4 @@
-from flask import Flask, jsonify
+from flask import Flask, jsonify, request
 from flask_cors import CORS
 from soloist import *
 
@@ -32,9 +32,10 @@ def volume_route():
 	set_volume("67")
 	return "volume set"
 	
-@app.route("/seek")
+@app.route("/seek", methods=["POST"])
 def seek_route():
-	seek("10000")
+	position = request.json["position"]
+	seek(position)
 	return "found"
 
 @app.route("/now")
