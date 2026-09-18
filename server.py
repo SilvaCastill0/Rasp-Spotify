@@ -27,9 +27,10 @@ def prev_route():
 	return "prev song"
 	
 	
-@app.route("/volume")
+@app.route("/volume", methods=["POST"])
 def volume_route():
-	set_volume("67")
+	volume = request.json["volume"]
+	set_volume(volume)
 	return "volume set"
 	
 @app.route("/seek", methods=["POST"])

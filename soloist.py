@@ -57,7 +57,7 @@ def set_volume(db):
 		"soloist",
 		"ctl",
 		"volume",
-		db
+		str(db)
 	])
 	
 def seek(ms):
@@ -86,6 +86,7 @@ def now_playing():
 	cover = data["item"]["decorations"]["visual_identity"]["cover"][1]
 	position = data["position"]["position_ms"]
 	duration = data["item"]["decorations"]["playback"]["duration_ms"]
+	volume = data["volume"]
 
 	return {
 		"artist": artist,
@@ -94,6 +95,7 @@ def now_playing():
 		"album": album,
 		"cover": cover,
 		"position": position,
-		"duration": duration
+		"duration": duration,
+		"volume": volume
 	}
 

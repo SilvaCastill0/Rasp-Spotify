@@ -7,6 +7,7 @@ function App() {
   const [seekPosition, setSeekPosition] = useState(0);
   const [isSeeking, setIsSeeking] = useState(false);
 
+
   useEffect(() => {
     const interval = setInterval(() => {
       fetch("http://192.168.1.216:5000/now")
@@ -14,7 +15,7 @@ function App() {
         .then(data => {
           setData(data);
         });
-    }, 1);
+    }, 1000);
 
     return () => {
       clearInterval(interval);
@@ -67,11 +68,11 @@ function App() {
 
               <div className="right">
                 <div className="nest">
-                  <span-track>{data.track}</span-track>
+                  <span className="span-track">{data.track}</span>
                 </div>
 
                 <div>
-                  <span-artist>{data.artist}</span-artist>
+                  <span className="span-artist">{data.artist}</span>
                 </div>
               </div>
 
@@ -83,25 +84,9 @@ function App() {
 
 
       <div className="page controls">
-        <div className="player-controls">
-          <button onClick={handlePrevious}>
-            <SkipBack size={40}/>
-          </button>
-          <button onClick={handlePlayPause}>
-            {data?.state === "playing" ? (
-              <Pause size={40}/>
-            ) : ( 
-              <Play size={40}/>
-            )}
-          </button>
-          <button onClick={handleNext}>
-            <SkipForward size={40}/>
-          </button>
-          
-        </div>
-
         <div>
-          <input
+          <input 
+            className="slide-bar"
             type="range"
             min="0"
             max={data?.duration || 0}
@@ -118,12 +103,21 @@ function App() {
           />
         </div>
 
-        <div>
-          {/* <input
-            type="range"
-            min="0"
-            max="100"
-          /> */}
+        <div className="player-controls">
+          <button onClick={handlePrevious}>
+            <SkipBack size={40}/>
+          </button>
+          <button onClick={handlePlayPause}>
+            {data?.state === "playing" ? (
+              <Pause size={40}/>
+            ) : ( 
+              <Play size={40}/>
+            )}
+          </button>
+          <button onClick={handleNext}>
+            <SkipForward size={40}/>
+          </button>
+          
         </div>
       </div>
 
